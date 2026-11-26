@@ -31,15 +31,15 @@
 
         <GroupBox Grid.Row="1" Grid.Column="1" Margin="5,0,0,10" Header="File Types">
             <StackPanel>
-                <CheckBox>.jpg</CheckBox>
-                <CheckBox>.pdf</CheckBox>
+                <CheckBox x:Name="cbFileTypeJpg">.jpg</CheckBox>
+                <CheckBox x:Name="cbFileTypePdf">.pdf</CheckBox>
             </StackPanel>
         </GroupBox>
 
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-            <Button Padding="15,2">Browse Folder</Button>
-            <Button Padding="15,2" Margin="25px 0px">Find</Button>
-            <Button Padding="15,2">Cancel</Button>
+            <Button Padding="15,2" x:Name="btnBrowseFolder">Browse Folder</Button>
+            <Button Padding="15,2" Margin="25px 0px" x:Name="btnFind">Find</Button>
+            <Button Padding="15,2" x:Name="btnCancel">Cancel</Button>
         </StackPanel>
 
         <GroupBox Grid.Row="3" Grid.ColumnSpan="2" Header="Duplicate Files">

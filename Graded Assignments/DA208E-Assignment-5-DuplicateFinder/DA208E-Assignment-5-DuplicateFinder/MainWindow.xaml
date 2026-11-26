@@ -5,8 +5,52 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DA208E_Assignment_5_DuplicateFinder"
         mc:Ignorable="d"
-        Title="Duplicate Finder" Height="450" Width="800">
-    <Grid>
+        ResizeMode="NoResize"
+        Title="Duplicate Finder"
+        Height="450"
+        Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="1.5*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Label FontWeight="Bold" x:Name="lblSelectedFolder">Selected Folder: </Label>
+        <GroupBox Grid.Row="1" Margin="0, 0, 5, 10" Header="Attributes">
+            <StackPanel>
+                <CheckBox x:Name="cbAttributeName">Name</CheckBox>
+                <CheckBox x:Name="cbAtributeSize">Size</CheckBox>
+            </StackPanel>
+        </GroupBox>
 
+        <GroupBox Grid.Row="1" Grid.Column="1" Margin="5,0,0,10" Header="File Types">
+            <StackPanel>
+                <CheckBox>.jpg</CheckBox>
+                <CheckBox>.pdf</CheckBox>
+            </StackPanel>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button Padding="15,2">Browse Folder</Button>
+            <Button Padding="15,2" Margin="25px 0px">Find</Button>
+            <Button Padding="15,2">Cancel</Button>
+        </StackPanel>
+
+        <GroupBox Grid.Row="3" Grid.ColumnSpan="2" Header="Duplicate Files">
+            <DataGrid Margin="0,20,0,0" x:Name="dgDuplicateFiles" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="File Name"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Path"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Size (MB)"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Modified"></DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
     </Grid>
 </Window>

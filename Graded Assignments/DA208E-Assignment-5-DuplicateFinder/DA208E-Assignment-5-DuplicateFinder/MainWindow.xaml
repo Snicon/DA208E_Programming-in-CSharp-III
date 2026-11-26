@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DA208E_Assignment_5_DuplicateFinder"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Duplicate Finder" Height="450" Width="800">
     <Grid>
 
     </Grid>

@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         ResizeMode="NoResize"
         Title="Duplicate Finder"
-        Height="450"
+        Height="800"
         Width="800">
     <!-- Main Grid, used for the better part of the layout -->
     <Grid Margin="10">
@@ -16,6 +16,7 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="1.5*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -29,33 +30,56 @@
         <GroupBox Grid.Row="1" Margin="0, 0, 5, 10" Header="Attributes">
             <StackPanel>
                 <CheckBox x:Name="cbAttributeName">Name</CheckBox>
+                <CheckBox x:Name="cbAttributeDateModified">Modified Date</CheckBox>
+                <CheckBox x:Name="cbAttributeDateCreated">Created Date</CheckBox>
                 <CheckBox x:Name="cbAtributeSize">Size</CheckBox>
+                <CheckBox x:Name="cbAttributeHash">Hash</CheckBox>
             </StackPanel>
         </GroupBox>
 
         <!-- File type checkboxes -->
         <GroupBox Grid.Row="1" Grid.Column="1" Margin="5,0,0,10" Header="File Types">
             <StackPanel>
-                <CheckBox x:Name="cbFileTypeJpg">.jpg</CheckBox>
-                <CheckBox x:Name="cbFileTypePdf">.pdf</CheckBox>
+                <CheckBox x:Name="cbFileTypeAll">All Files (*.*)</CheckBox>
+                <CheckBox x:Name="cbFileTypePictures">Pictures (*.jpg, *.png)</CheckBox>
+                <CheckBox x:Name="cbFileTypePdf">PDF (*.pdf)</CheckBox>
+                <CheckBox x:Name="cbFileTypeTxt">Text files (*.txt)</CheckBox>
             </StackPanel>
         </GroupBox>
 
         <!-- Action buttons for performing actions -->
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-            <Button Padding="15,2" x:Name="btnBrowseFolder">Browse Folder</Button>
-            <Button Padding="15,2" Margin="25,0" x:Name="btnFind">Find</Button>
-            <Button Padding="15,2" x:Name="btnCancel">Cancel</Button>
+            <Button Padding="15,2" x:Name="btnBrowseFolder" Click="btnBrowseFolder_Click">Browse Folder</Button>
+            <Button Padding="15,2" Margin="25,0" x:Name="btnFind" Click="btnFind_Click">Find</Button>
+            <Button Padding="15,2" x:Name="btnDeleteDuplicates" Click="btnDeleteDuplicates_Click">Delete found duplicates</Button>
         </StackPanel>
 
         <!-- Datagrid showing all the duplicate files -->
-        <GroupBox Grid.Row="3" Grid.ColumnSpan="2" Header="Duplicate Files">
-            <DataGrid Margin="0,20,0,0" x:Name="dgDuplicateFiles" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False">
+        <GroupBox Grid.Row="3" Grid.ColumnSpan="2" Header="Originals" Margin="0,10,0,0">
+            <DataGrid ItemsSource="{Binding OriginalFiles}" x:Name="dgOriginalFiles" Margin="8" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False">
+                <!-- For my own reference: Page 272 in WPF 4.5 Unleashed by Adam Nathan -->
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="File Name"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Path"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Size (MB)"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Modified"></DataGridTextColumn>
+                    <DataGridTextColumn Header="File Name" Binding="{Binding FileName}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Path" Binding="{Binding FilePath}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Size (MB)" Binding="{Binding FileSize}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Modified" Binding="{Binding DateModified, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Created" Binding="{Binding DateCreated, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Hash" Binding="{Binding Hash}"></DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- Datagrid showing all the duplicate files -->
+        <GroupBox Grid.Row="4" Grid.ColumnSpan="2" Header="Duplicate Files" Margin="0,20,0,0">
+            <DataGrid ItemsSource="{Binding DuplicateFiles}" x:Name="dgDuplicateFiles" Margin="8" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False">
+                <!-- For my own reference: Page 272 in WPF 4.5 Unleashed by Adam Nathan -->
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="File Name" Binding="{Binding FileName}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Path" Binding="{Binding FilePath}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Size (MB)" Binding="{Binding FileSize}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Modified" Binding="{Binding DateModified, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Created" Binding="{Binding DateCreated, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Hash" Binding="{Binding Hash}"></DataGridTextColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </GroupBox>

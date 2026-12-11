@@ -1,17 +1,14 @@
-﻿using System;
-using System.IO;
-using System.Windows.Documents;
+﻿using System.IO;
 
 namespace DA208E_Assignment_5_DuplicateFinder.Files
 {
     public class DuplicateFinder
     {
-        public async Task<(List<FileData> Originals, List<FileData> Duplicates)> FindDuplicateAsync(string path, List<String> extensions, bool checkModified, bool checkName, bool checkSize, bool checkCreated, bool checkHash)
+        public async Task<(List<FileData> Originals, List<FileData> Duplicates)> FindDuplicateAsync(List<FileData> fileData, List<String> extensions, FileSearchParams searchParams)
         {
-            List<FileData> allFileData = await FileManager.GetFilesAsync(path);
-            List<FileData> filteredFileData = await FilterByExtensionsAsync(allFileData, extensions);
+            List<FileData> filteredFileData = await FilterByExtensionsAsync(fileData, extensions);
             
-            return await GroupDuplicatesAsync(filteredFileData, checkModified, checkName, checkSize, checkCreated, checkHash);
+            return await GroupDuplicatesAsync(filteredFileData, searchParams);
         }
 
         public async Task<List<FileData>> FilterByExtensionsAsync(List<FileData> files, List<String> extensions)
@@ -28,17 +25,17 @@ namespace DA208E_Assignment_5_DuplicateFinder.Files
             });
         }
 
-        public async Task<(List<FileData> Originals, List<FileData> Duplicates)> GroupDuplicatesAsync(List<FileData> files, bool checkModified, bool checkName, bool checkSize, bool checkCreated, bool checkHash)
+        public async Task<(List<FileData> Originals, List<FileData> Duplicates)> GroupDuplicatesAsync(List<FileData> files, FileSearchParams searchParams)
         {
             return await Task.Run(() =>
             {
                 var duplicateGroups = files.GroupBy(file => new
                 {
-                    Name = checkName ? file.FileName.ToLowerInvariant() : null,
-                    DateModified = checkModified ? file.DateModified : (DateTime?) null,
-                    DateCreated = checkCreated ? file.DateCreated : (DateTime?) null,
-                    Size = checkSize ? file.FileSize : (long?)null,
-                    Hash = checkHash ? file.Hash : null,
+                    Name = searchParams.CheckName ? file.FileName.ToLowerInvariant() : null,
+                    DateModified = searchParams.CheckModified ? file.DateModified : (DateTime?) null,
+                    DateCreated = searchParams.CheckCreated ? file.DateCreated : (DateTime?) null,
+                    Size = searchParams.CheckSize ? file.FileSize : (long?)null,
+                    Hash = searchParams.CheckHash ? file.Hash : null,
                 })
                 .Where(group => group.Count() > 1);
 

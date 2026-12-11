@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="DA208E-Assignment-5-DuplicateFinder/DA208E-Assignment-5-DuplicateFinder.csproj" />
   <Project Path="DA208E-Assignment-5-DuplicateFinderTest/DA208E-Assignment-5-DuplicateFinderTest.csproj" />
+  <Project Path="DA208E-Assignment-5-DuplicateFinderXUnitTest/DA208E-Assignment-5-DuplicateFinderXUnitTest.csproj" Id="7f214c30-d1c7-4add-9917-48cb35f19208" />
 </Solution>

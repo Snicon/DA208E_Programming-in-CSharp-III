@@ -61,7 +61,7 @@
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="File Name" Binding="{Binding FileName}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Path" Binding="{Binding FilePath}"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Size (MB)" Binding="{Binding FileSize}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Size (bytes)" Binding="{Binding FileSize}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Modified" Binding="{Binding DateModified, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Created" Binding="{Binding DateCreated, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Hash" Binding="{Binding Hash}"></DataGridTextColumn>
@@ -76,7 +76,7 @@
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="File Name" Binding="{Binding FileName}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Path" Binding="{Binding FilePath}"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Size (MB)" Binding="{Binding FileSize}"></DataGridTextColumn>
+                    <DataGridTextColumn Header="Size (bytes)" Binding="{Binding FileSize}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Modified" Binding="{Binding DateModified, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Created" Binding="{Binding DateCreated, StringFormat='dd/MM/yyyy HH:mm:ss'}"></DataGridTextColumn>
                     <DataGridTextColumn Header="Hash" Binding="{Binding Hash}"></DataGridTextColumn>

@@ -21,6 +21,64 @@ namespace DA208E_Assignment_5_DuplicateFinder
             DataContext = this;
         }
 
+        private List<string> DetermineExtensions()
+        {
+            List<string> selectedExtensions = new();
+            if (cbFileTypePictures.IsChecked == true)
+            {
+                selectedExtensions.Add(".jpg");
+                selectedExtensions.Add(".png");
+            }
+            if (cbFileTypePdf.IsChecked == true) selectedExtensions.Add(".pdf");
+            if (cbFileTypeTxt.IsChecked == true) selectedExtensions.Add(".txt");
+            if (cbFileTypeAll.IsChecked == true) selectedExtensions.Add("*.*");
+
+            return selectedExtensions;
+        }
+
+        private FileSearchParams DetermineSearchParams()
+        {
+            return new(
+                cbAttributeDateModified.IsChecked == true,
+                cbAttributeName.IsChecked == true,
+                cbAtributeSize.IsChecked == true,
+                cbAttributeDateCreated.IsChecked == true,
+                cbAttributeHash.IsChecked == true
+            );
+        }
+
+        private void SyncUICollection(List<FileData> data, ObservableCollection<FileData> uiCollection)
+        {
+            uiCollection.Clear();
+            foreach (FileData file in data)
+            {
+                uiCollection.Add(file);
+            }
+        }
+
+        private bool ValidateUISelection(List<string> extensions, FileSearchParams searchParams)
+        {
+            if (string.IsNullOrWhiteSpace(_path))
+            {
+                MessageBox.Show("Please select a folder first.", "Whoops!");
+                return false;
+            }
+
+            if (!searchParams.HasAnyAttributeSelected)
+            {
+                MessageBox.Show("Please select at least one attribute");
+                return false;
+            }
+
+            if (extensions.Count == 0)
+            {
+                MessageBox.Show("Please select at least one file type");
+                return false;
+            }
+
+            return true;
+        }
+
         private void btnBrowseFolder_Click(object sender, RoutedEventArgs e)
         {
             using CommonOpenFileDialog dialog = new()
@@ -37,46 +95,21 @@ namespace DA208E_Assignment_5_DuplicateFinder
 
         private async void btnFind_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(_path))
-            {
-                MessageBox.Show("Please select a folder first.", "Whoops!");
+            List<string> selectedExtensions = DetermineExtensions();
+            FileSearchParams searchParams = DetermineSearchParams();
+
+            if (!ValidateUISelection(selectedExtensions, searchParams))
                 return;
-            }
-
-            List<String> selectedExtensions = new();
-            if (cbFileTypePictures.IsChecked == true)
-            {
-                selectedExtensions.Add(".jpg");
-                selectedExtensions.Add(".png");
-            }
-            if (cbFileTypePdf.IsChecked == true) selectedExtensions.Add(".pdf");
-            if (cbFileTypeTxt.IsChecked == true) selectedExtensions.Add(".txt");
-            if (cbFileTypeAll.IsChecked == true) selectedExtensions.Add("*.*");
-
-            bool dateModified = cbAttributeDateModified.IsChecked == true;
-            bool checkName = cbAttributeName.IsChecked == true;
-            bool checkSize = cbAtributeSize.IsChecked == true;
-            bool checkCreated = cbAttributeDateCreated.IsChecked == true;
-            bool checkHash = cbAttributeHash.IsChecked == true;
 
             btnFind.IsEnabled = false; // Disabling button while performing file finding
 
             try
             {
-                (List<FileData> originals, List<FileData> duplicates)  = await _duplicateFinder.FindDuplicateAsync(_path, selectedExtensions, dateModified, checkName, checkSize, checkCreated, checkHash);
+                List<FileData> fileData = await FileManager.GetFilesAsync(_path);
+                (List<FileData> originals, List<FileData> duplicates)  = await _duplicateFinder.FindDuplicateAsync(fileData, selectedExtensions, searchParams);
 
-                // TODO: Turn the code below into reusable method
-                DuplicateFiles.Clear();
-                foreach (FileData file in duplicates)
-                {
-                    DuplicateFiles.Add(file);
-                }
-
-                OriginalFiles.Clear();
-                foreach(FileData file in originals)
-                {
-                    OriginalFiles.Add(file);
-                }
+                SyncUICollection(originals, OriginalFiles);
+                SyncUICollection(duplicates, DuplicateFiles);
             }
             finally
             {

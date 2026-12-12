@@ -1,8 +1,13 @@
-﻿using DA208E_Assignment_5_DuplicateFinder;
+﻿/* Sixten Peterson (AQ9300) 2026-12-13 */
 using DA208E_Assignment_5_DuplicateFinder.Files;
 
 namespace DA208E_Assignment_5_DuplicateFinderXUnitTest
 {
+    /// <summary>
+    /// The xUnit testing projects testing class for DuplicateFinder.
+    /// 
+    /// I assume it is okay not to comment each test method since they should be self-descibing.
+    /// </summary>
     public class DuplicateFinderTests
     {
         [Fact]

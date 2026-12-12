@@ -1,4 +1,5 @@
-﻿using DA208E_Assignment_5_DuplicateFinder.Files;
+﻿/* Sixten Peterson (AQ9300) 2026-12-11 */
+using DA208E_Assignment_5_DuplicateFinder.Files;
 using System.Collections.ObjectModel;
 using System.Windows;
 using WindowsAPICodePack.Dialogs;
@@ -9,18 +10,29 @@ namespace DA208E_Assignment_5_DuplicateFinder
     /// </summary>
     public partial class MainWindow : Window
     {
+        #region Fields
         DuplicateFinder _duplicateFinder = new();
         private string _path = string.Empty;
+        #endregion
 
+        #region Properties
         public ObservableCollection<FileData> OriginalFiles { get; set; } = new();
         public ObservableCollection<FileData> DuplicateFiles { get; set; } = new();
+        #endregion
 
+        #region Constructor
         public MainWindow()
         {
             InitializeComponent();
             DataContext = this;
         }
+        #endregion
 
+        #region UI Helpers
+        /// <summary>
+        /// Determines which file extensions are selected in the GUI.
+        /// </summary>
+        /// <returns>A list of file endings representing each file extension</returns>
         private List<string> DetermineExtensions()
         {
             List<string> selectedExtensions = new();
@@ -36,6 +48,10 @@ namespace DA208E_Assignment_5_DuplicateFinder
             return selectedExtensions;
         }
 
+        /// <summary>
+        /// Creates and returns a new FileSearchParams record containing data about which attibutes to look for duplicates with.
+        /// </summary>
+        /// <returns>A FileSreachParams record consisting of which attributes to look for duplicates with.</returns>
         private FileSearchParams DetermineSearchParams()
         {
             return new(
@@ -47,6 +63,11 @@ namespace DA208E_Assignment_5_DuplicateFinder
             );
         }
 
+        /// <summary>
+        /// Reducing code duplicate by making a resuable method for clearing and adding data to ObservableCollections
+        /// </summary>
+        /// <param name="data">The data to add to the collection as a list</param>
+        /// <param name="uiCollection">The collection to add the data to</param>
         private void SyncUICollection(List<FileData> data, ObservableCollection<FileData> uiCollection)
         {
             uiCollection.Clear();
@@ -56,6 +77,12 @@ namespace DA208E_Assignment_5_DuplicateFinder
             }
         }
 
+        /// <summary>
+        /// Validates that all the necessary ui slections have been made to handle the find button click by validating the the provided list and record as well as if a path has been selected.
+        /// </summary>
+        /// <param name="extensions">The list of selected extensions, should not be empty to pass validation</param>
+        /// <param name="searchParams">The serach params record, should have at least one attribute as true to pass validation</param>
+        /// <returns>True when valid, false if invalid</returns>
         private bool ValidateUISelection(List<string> extensions, FileSearchParams searchParams)
         {
             if (string.IsNullOrWhiteSpace(_path))
@@ -78,7 +105,14 @@ namespace DA208E_Assignment_5_DuplicateFinder
 
             return true;
         }
+        #endregion
 
+        #region GUI event handlers
+        /// <summary>
+        /// Handles event click for Browse Folder button, opens a FileDialog and stores the selected path.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnBrowseFolder_Click(object sender, RoutedEventArgs e)
         {
             using CommonOpenFileDialog dialog = new()
@@ -93,6 +127,11 @@ namespace DA208E_Assignment_5_DuplicateFinder
             }
         }
 
+        /// <summary>
+        /// Handles event click for Find button, validates GUI choices via helper and calls the FindDuplicateAsync method of the DuplicateFinder class. Additionally the UI is synced.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private async void btnFind_Click(object sender, RoutedEventArgs e)
         {
             List<string> selectedExtensions = DetermineExtensions();
@@ -117,6 +156,11 @@ namespace DA208E_Assignment_5_DuplicateFinder
             }
         }
 
+        /// <summary>
+        /// Handles event click for Delete button, performs a simple validation to make sure there are duplicates before finally attempting to delete files after getting confirmation from user.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private async void btnDeleteDuplicates_Click(object sender, RoutedEventArgs e)
         {
             if (DuplicateFiles.Count == 0)
@@ -140,5 +184,6 @@ namespace DA208E_Assignment_5_DuplicateFinder
 
             MessageBox.Show($"Succesfully deleted {deletedCount} files.", "File deletion completed");
         }
+        #endregion
     }
 }
